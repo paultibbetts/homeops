@@ -25,6 +25,9 @@ services:
       MEALIE_ENRICHER_GROCY_API_KEY: "${GROCY_API_KEY:?GROCY_API_KEY must be set}"
       MEALIE_ENRICHER_GROCY_MEALIE_SYNC_URL: "${GROCY_MEALIE_SYNC_URL:?GROCY_MEALIE_SYNC_URL must be set}"
       MEALIE_ENRICHER_GROCY_MEALIE_SYNC_TOKEN: "${GROCY_MEALIE_SYNC_TOKEN:-}"
+    command: ["web", "--database-path", "/app/data/mealie-enricher.db"]
+    volumes:
+      - ./data:/app/data
     ports:
       - "9001:8080"
     depends_on:

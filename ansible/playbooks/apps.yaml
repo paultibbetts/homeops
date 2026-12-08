@@ -22,6 +22,8 @@
         env_template: "{{ playbook_dir }}/../templates/apps/mealie/.env.j2"
       mealie-enricher:
         env_template: "{{ playbook_dir }}/../templates/apps/mealie-enricher/.env.j2"
+        volume_dirs:
+          - data
       ntfy:
         env_template: "{{ playbook_dir }}/../templates/apps/ntfy/.env.j2"
         volume_dirs:
