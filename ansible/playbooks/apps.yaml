@@ -24,6 +24,8 @@
         env_template: "{{ playbook_dir }}/../templates/apps/mealie-enricher/.env.j2"
         volume_dirs:
           - data
+        volume_owner: "65532"
+        volume_group: "65532"
       ntfy:
         env_template: "{{ playbook_dir }}/../templates/apps/ntfy/.env.j2"
         volume_dirs:
