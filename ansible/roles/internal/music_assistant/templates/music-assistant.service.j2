@@ -1,0 +1,20 @@
+[Unit]
+Description=Music Assistant Docker Compose application
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+RequiresMountsFor=/mnt/nas-media
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/www/apps/music-assistant
+ExecStartPre=/usr/bin/findmnt --mountpoint /mnt/nas-media --types nfs,nfs4 --noheadings
+ExecStartPre=/usr/bin/test -d /mnt/nas-media/Music
+ExecStart=/usr/bin/docker compose up --abort-on-container-exit --remove-orphans
+ExecStop=/usr/bin/docker compose down
+Restart=always
+RestartSec=15
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target
