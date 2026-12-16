@@ -68,3 +68,10 @@
             - nexroll
       tags:
         - nexroll
+
+    - name: Deploy Music Assistant
+      ansible.builtin.include_role:
+        name: music_assistant
+        apply:
+          tags: [music-assistant]
+      tags: [music-assistant]

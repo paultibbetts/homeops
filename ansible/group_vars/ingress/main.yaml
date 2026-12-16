@@ -30,6 +30,9 @@ ingress_services:
   mealie_enricher:
     domain: "mealie-enricher.{{ cloud }}"
     upstream: "{{ hostvars[groups['apps'][0]].ansible_host }}:9001"
+  music_assistant:
+    domain: "music-assistant.{{ cloud }}"
+    upstream: "{{ hostvars[groups['apps'][0]].ansible_host }}:8095"
   minio:
     domain: "minio.{{ cloud }}"
     upstream: "{{ truenas_ip }}:9002"
