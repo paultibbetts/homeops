@@ -147,6 +147,19 @@
 	reverse_proxy {{ ingress_services.indiekit.upstream }}
 }
 
+{{ ingress_services.tts.domain }} {
+	@untrusted not remote_ip private_ranges
+	route {
+		respond @untrusted 403
+		reverse_proxy {{ ingress_services.tts.upstream }} {
+			transport http {
+				dial_timeout 5s
+				read_timeout 900s
+			}
+		}
+	}
+}
+
 {{ ingress_services.auth.domain }} {
 	reverse_proxy https://{{ ingress_services.auth.upstream }} {
 		transport http {

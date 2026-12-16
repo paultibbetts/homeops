@@ -51,6 +51,9 @@ ingress_services:
   truenas:
     domain: "truenas.{{ cloud }}"
     upstream: "{{ truenas_ip }}:81"
+  tts:
+    domain: "tts.{{ cloud }}"
+    upstream: "{{ hostvars[groups['apps'][0]].ansible_host }}:10211"
   uptime:
     domain: "uptime.{{ cloud }}"
     upstream: "{{ hostvars[groups['monpi'][0]].ansible_host }}:3001"

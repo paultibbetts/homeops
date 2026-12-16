@@ -1,0 +1,52 @@
+services:
+  backend:
+    image: ghcr.io/nosdave/polyglot-tts:0.9.1@sha256:2391acfd1dcd235ebabc9fbf67c45c1842052e62ef8daef18efa058687f77f92
+    platform: linux/amd64
+    restart: unless-stopped
+    stop_grace_period: 2m
+    command: ["python", "/patch/voice_fix.py"]
+    environment:
+      POCKET_TTS_LANGUAGES: english_2026-10
+      POCKET_TTS_VOICE: eponine
+      POCKET_TTS_DEVICE: cpu
+      POCKET_TTS_WYOMING_PORT: ""
+      POCKET_TTS_TIMING_PORT: ""
+      POCKET_TTS_UI_SETUP_MINUTES: "0"
+      OMP_NUM_THREADS: "${TTS_THREADS:-4}"
+      MKL_NUM_THREADS: "${TTS_THREADS:-4}"
+    volumes:
+      - huggingface:/app/.cache/huggingface
+      - ./voice_fix.py:/patch/voice_fix.py:ro
+    networks: [backend]
+    logging:
+      options: {max-size: 10m, max-file: "3"}
+
+  gateway:
+    image: ghcr.io/nosdave/polyglot-tts:0.9.1@sha256:2391acfd1dcd235ebabc9fbf67c45c1842052e62ef8daef18efa058687f77f92
+    platform: linux/amd64
+    restart: unless-stopped
+    stop_grace_period: 2m
+    command: ["python", "/patch/gateway.py"]
+    environment:
+      TTS_API_KEY: "${TTS_API_KEY:?TTS_API_KEY required}"
+      TTS_INGRESS_IP: "${TTS_INGRESS_IP:?TTS_INGRESS_IP required}"
+    ports:
+      - "${TTS_BIND_ADDRESS:?TTS_BIND_ADDRESS required}:10211:10211"
+    volumes:
+      - ./gateway.py:/patch/gateway.py:ro
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:10211/healthz', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 300s
+    logging:
+      options: {max-size: 10m, max-file: "3"}
+
+networks:
+  backend:
+    internal: false
+
+volumes:
+  huggingface:

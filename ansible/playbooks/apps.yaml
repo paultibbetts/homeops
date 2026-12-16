@@ -75,3 +75,10 @@
         apply:
           tags: [music-assistant]
       tags: [music-assistant]
+
+    - name: Deploy Pocket TTS
+      ansible.builtin.include_role:
+        name: pocket_tts
+        apply:
+          tags: [pocket-tts]
+      tags: [pocket-tts]
