@@ -16,7 +16,7 @@ Examples:
 
 Output modes:
   default  Just the resolved value as plain text
-  --debug  Ansible's normal human-readable output
+  --debug  Ansible's human-readable output with the value encoded
 EOF
 }
 
@@ -64,11 +64,9 @@ cat >"$tmp_playbook" <<'EOF'
     - name: Show resolved value
       ansible.builtin.debug:
         msg: >-
-          {{
-            lookup('vars', target_var_name)[target_sub_key]
-            if (target_sub_key | length > 0)
-            else lookup('vars', target_var_name)
-          }}
+          {{ (lookup('vars', target_var_name)[target_sub_key]
+              if (target_sub_key | length > 0)
+              else lookup('vars', target_var_name)) | to_json | b64encode }}
 EOF
 
 cd "$ansible_dir"
@@ -88,4 +86,4 @@ fi
 
 ANSIBLE_STDOUT_CALLBACK=json ANSIBLE_DEPRECATION_WARNINGS=False \
   "${ansible_cmd[@]}" \
-  | jq -r '.plays[0].tasks[0].hosts.localhost.msg'
+  | jq -er '.plays[0].tasks[0].hosts.localhost.msg | @base64d | fromjson'
