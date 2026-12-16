@@ -53,3 +53,6 @@ ingress_services:
     upstream: "{{ hostvars[groups['monpi'][0]].ansible_host }}:3001"
 
 ingress_freshrss_greader_cors_origin: "https://stream.lab.paultibbetts.uk"
+
+ingress_strata_enabled: true
+ingress_strata_port: 47832

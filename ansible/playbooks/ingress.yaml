@@ -2,6 +2,17 @@
 - name: Ingress
   hosts: ingress
   become: true
+  pre_tasks:
+    - name: Validate the confirmed Strata port before enabling ingress
+      ansible.builtin.assert:
+        that:
+          - ingress_strata_port is defined
+          - ingress_strata_port | default(0) | string is match('^[0-9]+$')
+          - ingress_strata_port | default(0) | int >= 1
+          - ingress_strata_port | default(0) | int <= 65535
+      when: ingress_strata_enabled | default(false) | bool
+      tags: [caddy]
+
   roles:
     - role: paultibbetts.caddy
       tags: [caddy]
@@ -13,3 +24,4 @@
         caddy_manage_systemd_env_file: true
         caddy_systemd_env:
           CF_API_TOKEN: "{{ vault_cf_api_token }}"
+          SPEECH_API_TOKEN: "{{ vault_speech_api_token }}"

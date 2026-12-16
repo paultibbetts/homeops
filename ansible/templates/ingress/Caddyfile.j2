@@ -157,3 +157,9 @@
 }
 
 {{ lookup('ansible.builtin.template', playbook_dir ~ '/../templates/ingress/private.Caddyfile.j2') }}
+
+{% if ingress_strata_enabled | default(false) | bool %}
+{{ lookup('ansible.builtin.template', playbook_dir ~ '/../templates/ingress/strata.Caddyfile.j2') }}
+{% endif %}
+
+{{ lookup('ansible.builtin.template', playbook_dir ~ '/../templates/ingress/speech.Caddyfile.j2') }}
