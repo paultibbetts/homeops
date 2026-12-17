@@ -1,0 +1,24 @@
+speech.cloud.paultibbetts.uk {
+	@untrusted not remote_ip 10.1.21.214
+	@unauthorized not header Authorization "Bearer {$SPEECH_API_TOKEN}"
+	@realtime {
+		method GET
+		path /v1/realtime
+	}
+
+	route {
+		respond @untrusted 403
+		respond @unauthorized 401
+		handle @realtime {
+			reverse_proxy 10.1.21.85:8765 {
+				stream_close_delay 5m
+				transport http {
+					dial_timeout 5s
+				}
+			}
+		}
+		handle {
+			respond 404
+		}
+	}
+}

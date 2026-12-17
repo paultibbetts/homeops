@@ -1,0 +1,21 @@
+strata.cloud.paultibbetts.uk {
+	@untrusted not remote_ip 10.1.21.214
+	@inference expression `({method} == 'GET' && {path} == '/v1/models') || ({method} == 'POST' && {path} == '/v1/chat/completions')`
+
+	route {
+		respond @untrusted 403
+		handle @inference {
+			reverse_proxy 10.1.21.85:{{ ingress_strata_port }} {
+				flush_interval -1
+				transport http {
+					dial_timeout 5s
+					response_header_timeout 30m
+					read_timeout 30m
+				}
+			}
+		}
+		handle {
+			respond 404
+		}
+	}
+}
