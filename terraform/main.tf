@@ -6,7 +6,7 @@ terraform {
     }
     hcloud = {
       source  = "hetznercloud/hcloud"
-      version = "1.71"
+      version = "1.72"
     }
     pihole = {
       source  = "lukaspustina/pihole"
