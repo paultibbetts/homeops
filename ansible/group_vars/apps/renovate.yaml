@@ -1,5 +1,5 @@
 # renovate: datasource=docker depName=ghcr.io/renovatebot/renovate
-renovate_docker_image: "ghcr.io/renovatebot/renovate:45.44.5@sha256:cd8c4b60e1fd612ad9d571919d31b55c8c628c1535fb3bd3801a8a105cf25d51"
+renovate_docker_image: "ghcr.io/renovatebot/renovate:45.53@sha256:f547723781f99f299128c8797ac3fb903648c98892f0e69e34c04c6c73a4b872"
 
 renovate_dockerhub_username: !vault |
           $ANSIBLE_VAULT;1.1;AES256
